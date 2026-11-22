@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qlearning:
+    name: Build + test Q-learning agent
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and run unit tests (standalone agent and the ns-2 drop-in copy)
+        run: |
+          for d in 01-qlearning-agent 03-ai-aodv; do
+            g++ -std=c++17 -Wall -Werror=return-type -I"$d" tests/test_qlearning.cc "$d/qlearning.cc" -o test_qlearning
+            ./test_qlearning
+          done
+
+  results:
+    name: Results summary is reproducible
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pandas matplotlib
+      - name: Regenerate summary from measurements.csv and compare
+        run: |
+          python results/make_summary.py
+          git diff --exit-code results/improvement.csv

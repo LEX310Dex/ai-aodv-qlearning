@@ -1,0 +1,5 @@
+*.png binary
+*.pptx binary
+# ns-2 sources keep their original line endings
+*.cc -text
+*.h -text

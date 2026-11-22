@@ -1,0 +1,14 @@
+# ns-2 outputs (traces reach 1-2 GB on the large scenarios)
+*.tr
+*.nam
+out.*
+# builds
+*.o
+*.exe
+test_qlearning
+__pycache__/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
